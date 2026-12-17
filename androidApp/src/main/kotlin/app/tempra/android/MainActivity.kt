@@ -7,15 +7,23 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
+import app.tempra.core.ai.DirectAnthropicClient
 import app.tempra.core.data.AndroidApiKeyStore
 import app.tempra.core.data.EncryptedDatabase
 import app.tempra.core.data.SqlDelightPracticeRepository
 import app.tempra.db.TempraDb
 import app.tempra.ui.FileActions
+import app.tempra.ui.NotePresenter
 import app.tempra.ui.PracticePresenter
 import app.tempra.ui.SettingsPresenter
 import app.tempra.ui.TempraApp
+import io.ktor.client.HttpClient
+import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
+import java.util.Locale
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -35,12 +43,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val db = TempraDb(EncryptedDatabase.createDriver(applicationContext))
         val repo = SqlDelightPracticeRepository(db)
-        settings = SettingsPresenter(repo, AndroidApiKeyStore(applicationContext))
+        val keys = AndroidApiKeyStore(applicationContext)
+        settings = SettingsPresenter(repo, keys)
+        val ai = DirectAnthropicClient(HttpClient(OkHttp), keys)
+        val notes = NotePresenter(
+            ai = ai,
+            repo = repo,
+            today = { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date },
+            language = { if (Locale.getDefault().language == "en") "en" else "es" },
+        )
         val files = object : FileActions {
             override fun exportCsv() = createDocument.launch("tempra.csv")
             override fun importCsv() = openDocument.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain"))
         }
-        setContent { TempraApp(PracticePresenter(repo), settings, files) }
+        setContent { TempraApp(PracticePresenter(repo), settings, notes, files) }
     }
 
     private fun writeCsv(uri: Uri) {

@@ -59,6 +59,25 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
+/** Secondary action: outlined, never the main button of the screen. */
+@Composable
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = TempraTheme.colors
+    val shape = RoundedCornerShape(999.dp)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = TempraSpacing.minTouchTarget)
+            .clip(shape)
+            .border(BorderStroke(TempraShapes.borderWidth, colors.ink), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = TempraSpacing.lg, vertical = TempraSpacing.sm),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, TempraTheme.type.bodyStrong, colors.ink, TextAlign.Center)
+    }
+}
+
 /**
  * Status of one activity on one day. Never color only: each state has its own shape and
  * a spoken description ([description] should come from string resources).
