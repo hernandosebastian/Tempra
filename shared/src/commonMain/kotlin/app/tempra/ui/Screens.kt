@@ -276,7 +276,14 @@ private fun EntryForm(presenter: PracticePresenter, date: LocalDate, onDone: () 
                 }
             }
         }
-        PaperTextField(detail, { detail = it }, stringResource(Res.string.detail_label), Modifier.fillMaxWidth(), singleLine = false, minHeight = 96.dp)
+        PaperTextField(
+            detail,
+            { detail = it },
+            stringResource(Res.string.detail_label),
+            Modifier.fillMaxWidth(),
+            singleLine = false,
+            minHeight = 96.dp,
+        )
         PrimaryButton(stringResource(Res.string.save), onClick = {
             scope.launch {
                 when (presenter.save(date, activity, Status.valueOf(statusName), detail)) {

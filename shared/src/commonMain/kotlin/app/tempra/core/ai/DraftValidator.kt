@@ -15,6 +15,7 @@ object DraftValidator {
     const val MAX_FIELD = 2_000
     private val json = Json { isLenient = false }
 
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     fun parse(modelText: String): Result<List<DraftEntry>> {
         val start = modelText.indexOf('[')
         val end = modelText.lastIndexOf(']')
@@ -33,6 +34,7 @@ object DraftValidator {
         return Result.success(drafts)
     }
 
+    @Suppress("SwallowedException")
     private fun toDraft(o: JsonObject): DraftEntry? {
         val date = try {
             LocalDate.parse(text(o["date"]) ?: return null)
