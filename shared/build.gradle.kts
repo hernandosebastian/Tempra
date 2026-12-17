@@ -19,6 +19,7 @@ kotlin {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.ui)
+            implementation(compose.components.resources)
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
@@ -54,4 +55,9 @@ sqldelight {
             packageName.set("app.tempra.db")
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "app.tempra.resources"
+    generateResClass = always
 }

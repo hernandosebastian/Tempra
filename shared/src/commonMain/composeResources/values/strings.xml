@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tempra</string>
+    <string name="nav_today">Hoy</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="nav_summary">Resumen</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="add_practice">Anotar práctica</string>
+    <string name="empty_today">Todavía no anotaste nada hoy.</string>
+    <string name="activity_label">Actividad</string>
+    <string name="detail_label">Detalle (opcional)</string>
+    <string name="status_label">¿Cómo te fue?</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="status_full">Full: aprendí o avancé algo nuevo</string>
+    <string name="status_good">Bien: practiqué lo que ya sabía</string>
+    <string name="status_none">Nada: no practiqué</string>
+    <string name="status_not_scheduled">No tenía</string>
+    <string name="status_retired">No hago más</string>
+    <string name="status_unknown">Sin dato</string>
+    <string name="status_full_short">Full</string>
+    <string name="status_good_short">Bien</string>
+    <string name="status_none_short">Nada</string>
+    <string name="month_previous">Mes anterior</string>
+    <string name="month_next">Mes siguiente</string>
+    <string name="day_empty">Sin práctica anotada.</string>
+    <string name="summary_soon">Los resúmenes llegan pronto.</string>
+    <string name="settings_soon">Los ajustes llegan pronto.</string>
+    <string name="error_activity_required">Poné el nombre de la actividad.</string>
+</resources>

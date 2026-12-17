@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
@@ -32,4 +33,6 @@ kotlin {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.sqldelight.android)
 }
