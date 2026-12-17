@@ -92,7 +92,9 @@ Marcar al terminar cada etapa.
 | OSV-Scanner (opcional) | Vulnerabilidades en dependencias | en cada PR |
 | MobSF (opcional) | Análisis de la APK | antes de publicar |
 
-Archivos a crear en la etapa 1: `.github/dependabot.yml`, `.github/workflows/codeql.yml`, `.github/workflows/ci.yml` (detekt + lint + tests + gitleaks), `detekt.yml`, `.gitleaks.toml`.
+Estado: ya están `.github/dependabot.yml`, `ci.yml` (detekt, tests, build), `codeql.yml`, `gitleaks.yml`, `.gitleaks.toml` y `config/detekt/detekt.yml`. Android Lint queda apagado hasta usar un AGP cuyo lint lea metadatos de Kotlin 2.4. Las acciones están fijadas por tag mayor; Dependabot las actualiza (fijar por SHA queda pendiente).
+
+Archivos de la etapa 1 (referencia): `.github/dependabot.yml`, `.github/workflows/codeql.yml`, `.github/workflows/ci.yml` (detekt + lint + tests + gitleaks), `detekt.yml`, `.gitleaks.toml`.
 Además: activar *secret scanning* y *push protection* en la configuración del repo.
 
 ## Si se filtra una clave
@@ -100,3 +102,20 @@ Además: activar *secret scanning* y *push protection* en la configuración del 
 1. Revocarla en la consola de Anthropic.
 2. Crear una nueva y cargarla en Ajustes.
 3. Si llegó a un commit: igual está comprometida; revocar primero, limpiar el historial después.
+
+## Estado de la implementación (MVP)
+
+Hecho y con tests o revisado en el código:
+- Base cifrada con SQLCipher; passphrase aleatoria envuelta con una llave AES-GCM del Keystore, en carpeta sin backup.
+- Clave de IA cifrada con el Keystore, nunca completa en la UI, nunca en logs (no hay logs en el código) ni en errores.
+- Solo HTTPS (el cliente rechaza otras URLs; el manifiesto prohíbe tráfico en claro). Solo se envía texto.
+- Permisos: solo `INTERNET`. Import/export por el selector del sistema, con tope de 10 MB y validación por fila.
+- `allowBackup=false`, R8 en release, `debuggable` false en release.
+- Salida de la IA validada con esquema y siempre revisada antes de guardar. El texto del usuario va delimitado como dato.
+- Exportación CSV neutraliza fórmulas.
+
+Pendiente:
+- `FLAG_SECURE` en la pantalla de la clave; biometría opcional para abrirla.
+- Probar el flujo de Keystore y SQLCipher en dispositivos reales.
+- Fijar las GitHub Actions por SHA y activar secret scanning con push protection en el repo.
+- Android Lint (requiere AGP más nuevo).

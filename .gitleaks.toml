@@ -1,0 +1,18 @@
+title = "Tempra gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "anthropic-api-key"
+description = "Anthropic API key"
+regex = '''sk-ant-[A-Za-z0-9_\-]{20,}'''
+tags = ["key", "anthropic"]
+
+[allowlist]
+description = "Fake keys used only in tests"
+regexTarget = "match"
+regexes = [
+    '''sk-test-[0-9]+''',
+    '''sk-ant-[A-Za-z0-9\-]*SECRETSECRET[A-Za-z0-9\-]*''',
+]

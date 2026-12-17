@@ -24,13 +24,13 @@ Usar siempre tokens, nunca hex sueltos en pantallas.
 | `paper` | `#FBF4E4` | fondo de pantalla |
 | `paperCard` | `#FFFDF6` | tarjetas, hojas |
 | `ink` | `#2B3A55` | texto principal |
-| `inkMuted` | `#7A7366` | texto secundario (solo tamaño ≥ 14sp) |
+| `inkMuted` | `#6B6558` | texto secundario (solo tamaño ≥ 14sp) |
 | `line` | `#DCCFB4` | bordes, líneas de cuaderno |
 | `accent` | `#C65D3B` | acento terracota (fills grandes, íconos) |
-| `accentStrong` | `#B04E2E` | botones con texto, links (verificar contraste) |
+| `accentStrong` | `#9E4325` | botones con texto, links (verificado por test de contraste) |
 | `onAccent` | `#FFFFFF` | texto sobre acento |
 | `statusFull` | `#2F4B7C` | estado full (tinta azul fuerte) |
-| `statusGood` | `#7E9CC7` | estado bien (azul suave) |
+| `statusGood` | `#5F7FB0` | estado bien (azul suave) |
 | `statusNone` | transparente + `line` | estado nada (vacío) |
 | `error` | `#A33A2B` | errores |
 
@@ -47,7 +47,7 @@ Usar siempre tokens, nunca hex sueltos en pantallas.
 | `statusFull` | `#8FB0E8` |
 | `statusGood` | `#5C7BA8` |
 
-Reglas de color: texto normal ≥ 4.5:1, texto grande y componentes ≥ 3:1 (WCAG AA). Verificar cada par nuevo. El estado nunca se comunica **solo** por color: además lleva forma/ícono (ver 6).
+Los contrastes los verifica `ContrastTest` (si cambiás un token y el test falla, el token no sirve). Reglas de color: texto normal ≥ 4.5:1, texto grande y componentes ≥ 3:1 (WCAG AA). Verificar cada par nuevo. El estado nunca se comunica **solo** por color: además lleva forma/ícono (ver 6).
 
 ## 3. Tipografía
 
