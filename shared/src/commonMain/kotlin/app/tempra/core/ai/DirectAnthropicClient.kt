@@ -49,6 +49,9 @@ class DirectAnthropicClient(
         return call(Prompts.summarySystem(context), Prompts.summaryUser(PracticeCsv.export(entries)), MAX_TOKENS_SUMMARY)
     }
 
+    // Any transport failure (DNS, TLS, timeout, ...) is reported as Network; the cause is dropped on
+    // purpose so request details (and the key) never reach logs or error messages.
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private suspend fun call(system: String, user: String, maxTokens: Int): Result<String> {
         val key = keys.key()?.takeIf { it.isNotBlank() } ?: return failure(AiFailure.NoKey)
         val body = buildJsonObject {
@@ -82,11 +85,15 @@ class DirectAnthropicClient(
         }
     }
 
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private fun extractText(raw: String): Result<String> {
         val text = try {
             val content = Json.parseToJsonElement(raw).jsonObject["content"]?.jsonArray
-            (content?.firstOrNull { (it as? JsonObject)?.get("type")?.let { t -> (t as? JsonPrimitive)?.contentOrNull } == "text" } as? JsonObject)
-                ?.get("text")?.let { (it as? JsonPrimitive)?.contentOrNull }
+            val textBlock = content?.firstOrNull { block ->
+                val type = (block as? JsonObject)?.get("type") as? JsonPrimitive
+                type?.contentOrNull == "text"
+            } as? JsonObject
+            (textBlock?.get("text") as? JsonPrimitive)?.contentOrNull
         } catch (e: Exception) {
             null
         }

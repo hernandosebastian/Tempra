@@ -133,7 +133,12 @@ private fun ReviewCard(draft: DraftEntry, onChange: (DraftEntry) -> Unit, onRemo
     PaperCard(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(TempraSpacing.sm)) {
             BasicText(draft.date.toString(), style = TempraTheme.type.label.copy(color = colors.inkMuted))
-            PaperTextField(draft.activity, { onChange(draft.copy(activity = it)) }, stringResource(Res.string.activity_label), Modifier.fillMaxWidth())
+            PaperTextField(
+                draft.activity,
+                { onChange(draft.copy(activity = it)) },
+                stringResource(Res.string.activity_label),
+                Modifier.fillMaxWidth(),
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(TempraSpacing.md)) {
                 listOf(
                     Status.Full to Res.string.status_full_short,
@@ -154,7 +159,14 @@ private fun ReviewCard(draft: DraftEntry, onChange: (DraftEntry) -> Unit, onRemo
                     }
                 }
             }
-            PaperTextField(draft.detail, { onChange(draft.copy(detail = it)) }, stringResource(Res.string.detail_label), Modifier.fillMaxWidth(), singleLine = false, minHeight = 96.dp)
+            PaperTextField(
+                draft.detail,
+                { onChange(draft.copy(detail = it)) },
+                stringResource(Res.string.detail_label),
+                Modifier.fillMaxWidth(),
+                singleLine = false,
+                minHeight = 96.dp,
+            )
             if (draft.doubts.isNotEmpty()) {
                 BasicText(stringResource(Res.string.review_doubts), style = TempraTheme.type.label.copy(color = colors.accentStrong))
                 draft.doubts.forEach { BasicText("• $it", style = TempraTheme.type.body.copy(color = colors.ink)) }

@@ -34,7 +34,8 @@ class DirectAnthropicClientTest {
             captured = request
             sentBody = request.body.toByteArray().decodeToString()
             respond(
-                """{"content":[{"type":"text","text":"[{\"date\":\"2026-12-16\",\"activity\":\"Escalas\",\"status\":\"bien\",\"detail\":\"La menor.\"}]"}]}""",
+                "{\"content\":[{\"type\":\"text\",\"text\":\"[{\\\"date\\\":\\\"2026-12-16\\\",\\\"activity\\\":\\\"Escalas\\\"," +
+                    "\\\"status\\\":\\\"bien\\\",\\\"detail\\\":\\\"La menor.\\\"}]\"}]}",
                 HttpStatusCode.OK,
                 jsonHeaders,
             )
@@ -83,7 +84,7 @@ class DirectAnthropicClientTest {
 
     @Test
     fun networkErrorIsReported() = runTest {
-        val engine = MockEngine { throw RuntimeException("boom") }
+        val engine = MockEngine { throw IllegalStateException("boom") }
         assertEquals(AiFailure.Network, failureOf(client("k", engine).structure("hola", context)))
     }
 

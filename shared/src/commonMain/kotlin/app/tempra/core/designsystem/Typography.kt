@@ -7,7 +7,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * Text styles from DESIGN.md section 3. Titles use a serif, body a sans.
- * TODO: bundle Lora and Inter as resources; until then the system serif and sans are used.
+ * Planned: bundle Lora and Inter as resources; until then the system serif and sans are used.
  */
 data class TempraTypography(
     val displayTitle: TextStyle,

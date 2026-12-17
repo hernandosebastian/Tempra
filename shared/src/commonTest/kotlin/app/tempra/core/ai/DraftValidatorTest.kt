@@ -9,7 +9,8 @@ import kotlin.test.assertTrue
 class DraftValidatorTest {
     @Test
     fun parsesValidArrayEvenWithTextAround() {
-        val text = """Acá va: [{"date":"2026-12-16","activity":"Escalas","status":"bien","detail":"La menor.","doubts":["¿melódica o armónica?"]}] listo"""
+        val item = """{"date":"2026-12-16","activity":"Escalas","status":"bien","detail":"La menor.","doubts":["¿melódica o armónica?"]}"""
+        val text = "Acá va: [$item] listo"
         val drafts = DraftValidator.parse(text).getOrThrow()
         assertEquals(1, drafts.size)
         assertEquals(Status.Good, drafts[0].status)
