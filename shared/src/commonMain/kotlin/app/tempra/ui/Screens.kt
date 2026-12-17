@@ -33,6 +33,7 @@ import app.tempra.core.designsystem.DayCell
 import app.tempra.core.designsystem.PaperCard
 import app.tempra.core.designsystem.PaperTextField
 import app.tempra.core.designsystem.PrimaryButton
+import app.tempra.core.designsystem.SecondaryButton
 import app.tempra.core.designsystem.StatusMark
 import app.tempra.core.designsystem.TempraSpacing
 import app.tempra.core.designsystem.TempraTheme
@@ -50,6 +51,7 @@ import app.tempra.resources.error_activity_required
 import app.tempra.resources.month_next
 import app.tempra.resources.month_previous
 import app.tempra.resources.nav_calendar
+import app.tempra.resources.note_open
 import app.tempra.resources.nav_settings
 import app.tempra.resources.nav_summary
 import app.tempra.resources.nav_today
@@ -101,7 +103,7 @@ private fun statusText(status: Status?): String = stringResource(
 
 /** Root of the app. Phone: bottom bar. Tablet (>= 600dp): side rail and two panes. */
 @Composable
-fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, files: FileActions) {
+fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, notes: NotePresenter, files: FileActions) {
     TempraTheme {
         val colors = TempraTheme.colors
         var section by rememberSaveable { mutableStateOf(Section.Today.name) }
@@ -111,11 +113,11 @@ fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, files: 
             if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     NavRail(current) { section = it.name }
-                    Content(current, presenter, settings, files, wide = true, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, notes, files, wide = true, modifier = Modifier.weight(1f))
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Content(current, presenter, settings, files, wide = false, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, notes, files, wide = false, modifier = Modifier.weight(1f))
                     BottomBar(current) { section = it.name }
                 }
             }
@@ -128,13 +130,14 @@ private fun Content(
     section: Section,
     presenter: PracticePresenter,
     settings: SettingsPresenter,
+    notes: NotePresenter,
     files: FileActions,
     wide: Boolean,
     modifier: Modifier,
 ) {
     Box(modifier.padding(if (wide) TempraSpacing.lg else TempraSpacing.md)) {
         when (section) {
-            Section.Today -> TodayScreen(presenter)
+            Section.Today -> TodayScreen(presenter, notes)
             Section.Calendar -> CalendarScreen(presenter, wide)
             Section.Summary -> Placeholder(stringResource(Res.string.summary_soon))
             Section.Settings -> SettingsScreen(settings, files)
@@ -181,13 +184,16 @@ private fun NavItem(section: Section, selected: Boolean, modifier: Modifier, onS
 }
 
 @Composable
-private fun TodayScreen(presenter: PracticePresenter) {
+private fun TodayScreen(presenter: PracticePresenter, notes: NotePresenter) {
     val date = remember { today() }
     val entries by presenter.entriesOn(date).collectAsState(emptyList())
     var editing by remember { mutableStateOf(false) }
+    var telling by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().widthIn(max = 640.dp), verticalArrangement = Arrangement.spacedBy(TempraSpacing.md)) {
         BasicText(date.toString(), style = TempraTheme.type.displayTitle.copy(color = TempraTheme.colors.ink))
-        if (editing) {
+        if (telling) {
+            NoteFlow(notes, onDone = { telling = false })
+        } else if (editing) {
             EntryForm(presenter, date, onDone = { editing = false })
         } else {
             if (entries.isEmpty()) {
@@ -198,6 +204,7 @@ private fun TodayScreen(presenter: PracticePresenter) {
             }
             EntryList(entries, Modifier.weight(1f))
             PrimaryButton(stringResource(Res.string.add_practice), onClick = { editing = true })
+            SecondaryButton(stringResource(Res.string.note_open), onClick = { telling = true })
         }
     }
 }

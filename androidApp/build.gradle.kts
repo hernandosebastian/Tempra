@@ -36,4 +36,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.sqldelight.android)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.kotlinx.datetime)
 }
