@@ -41,6 +41,15 @@
     <string name="ai_error_network">Cannot reach the AI.</string>
     <string name="ai_error_bad">The AI returned something I could not read. Try again or log it by hand.</string>
     <string name="ai_error_server">The AI did not respond properly (code %1$d).</string>
+    <string name="summary_title">Summary</string>
+    <string name="summary_last7">Last 7 days</string>
+    <string name="summary_last30">Last 30 days</string>
+    <string name="summary_days">Days practiced: %1$d</string>
+    <string name="summary_counts">Full: %1$d · Good: %2$d · None: %3$d</string>
+    <string name="summary_top">What you played most</string>
+    <string name="summary_top_item">%1$s: %2$d days</string>
+    <string name="summary_ai">Summary with AI</string>
+    <string name="summary_ai_working">Writing the summary…</string>
     <string name="settings_ai_title">AI (your own key)</string>
     <string name="settings_ai_hint">The key is encrypted on this device. Only text is sent to the AI.</string>
     <string name="settings_key_label">API key</string>

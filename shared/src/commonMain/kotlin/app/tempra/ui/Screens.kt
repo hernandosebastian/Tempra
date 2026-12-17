@@ -66,7 +66,6 @@ import app.tempra.resources.status_none_short
 import app.tempra.resources.status_not_scheduled
 import app.tempra.resources.status_retired
 import app.tempra.resources.status_unknown
-import app.tempra.resources.summary_soon
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
@@ -103,7 +102,13 @@ private fun statusText(status: Status?): String = stringResource(
 
 /** Root of the app. Phone: bottom bar. Tablet (>= 600dp): side rail and two panes. */
 @Composable
-fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, notes: NotePresenter, files: FileActions) {
+fun TempraApp(
+    presenter: PracticePresenter,
+    settings: SettingsPresenter,
+    notes: NotePresenter,
+    summary: SummaryPresenter,
+    files: FileActions,
+) {
     TempraTheme {
         val colors = TempraTheme.colors
         var section by rememberSaveable { mutableStateOf(Section.Today.name) }
@@ -113,11 +118,11 @@ fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, notes: 
             if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     NavRail(current) { section = it.name }
-                    Content(current, presenter, settings, notes, files, wide = true, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, notes, summary, files, wide = true, modifier = Modifier.weight(1f))
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Content(current, presenter, settings, notes, files, wide = false, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, notes, summary, files, wide = false, modifier = Modifier.weight(1f))
                     BottomBar(current) { section = it.name }
                 }
             }
@@ -131,6 +136,7 @@ private fun Content(
     presenter: PracticePresenter,
     settings: SettingsPresenter,
     notes: NotePresenter,
+    summary: SummaryPresenter,
     files: FileActions,
     wide: Boolean,
     modifier: Modifier,
@@ -139,15 +145,10 @@ private fun Content(
         when (section) {
             Section.Today -> TodayScreen(presenter, notes)
             Section.Calendar -> CalendarScreen(presenter, wide)
-            Section.Summary -> Placeholder(stringResource(Res.string.summary_soon))
+            Section.Summary -> SummaryScreen(summary)
             Section.Settings -> SettingsScreen(settings, files)
         }
     }
-}
-
-@Composable
-private fun Placeholder(text: String) {
-    BasicText(text, style = TempraTheme.type.body.copy(color = TempraTheme.colors.inkMuted))
 }
 
 @Composable

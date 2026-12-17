@@ -41,6 +41,15 @@
     <string name="ai_error_network">No hay conexión con la IA.</string>
     <string name="ai_error_bad">La IA devolvió algo que no pude leer. Probá de nuevo o anotá a mano.</string>
     <string name="ai_error_server">La IA no respondió bien (código %1$d).</string>
+    <string name="summary_title">Resumen</string>
+    <string name="summary_last7">Últimos 7 días</string>
+    <string name="summary_last30">Últimos 30 días</string>
+    <string name="summary_days">Días con práctica: %1$d</string>
+    <string name="summary_counts">Full: %1$d · Bien: %2$d · Nada: %3$d</string>
+    <string name="summary_top">Lo que más tocaste</string>
+    <string name="summary_top_item">%1$s: %2$d días</string>
+    <string name="summary_ai">Resumen con IA</string>
+    <string name="summary_ai_working">Armando el resumen…</string>
     <string name="settings_ai_title">IA (tu propia clave)</string>
     <string name="settings_ai_hint">La clave queda cifrada en este dispositivo. Solo se envía texto a la IA.</string>
     <string name="settings_key_label">Clave de la API</string>

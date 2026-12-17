@@ -16,6 +16,7 @@ import app.tempra.ui.FileActions
 import app.tempra.ui.NotePresenter
 import app.tempra.ui.PracticePresenter
 import app.tempra.ui.SettingsPresenter
+import app.tempra.ui.SummaryPresenter
 import app.tempra.ui.TempraApp
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -46,17 +47,20 @@ class MainActivity : ComponentActivity() {
         val keys = AndroidApiKeyStore(applicationContext)
         settings = SettingsPresenter(repo, keys)
         val ai = DirectAnthropicClient(HttpClient(OkHttp), keys)
+        val today = { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date }
+        val language = { if (Locale.getDefault().language == "en") "en" else "es" }
         val notes = NotePresenter(
             ai = ai,
             repo = repo,
-            today = { Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date },
-            language = { if (Locale.getDefault().language == "en") "en" else "es" },
+            today = today,
+            language = language,
         )
+        val summary = SummaryPresenter(repo, ai, today, language)
         val files = object : FileActions {
             override fun exportCsv() = createDocument.launch("tempra.csv")
             override fun importCsv() = openDocument.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain"))
         }
-        setContent { TempraApp(PracticePresenter(repo), settings, notes, files) }
+        setContent { TempraApp(PracticePresenter(repo), settings, notes, summary, files) }
     }
 
     private fun writeCsv(uri: Uri) {
