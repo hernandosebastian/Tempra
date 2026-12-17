@@ -92,7 +92,9 @@ Marcar al terminar cada etapa.
 | OSV-Scanner (opcional) | Vulnerabilidades en dependencias | en cada PR |
 | MobSF (opcional) | Análisis de la APK | antes de publicar |
 
-Archivos a crear en la etapa 1: `.github/dependabot.yml`, `.github/workflows/codeql.yml`, `.github/workflows/ci.yml` (detekt + lint + tests + gitleaks), `detekt.yml`, `.gitleaks.toml`.
+Estado: ya están `.github/dependabot.yml`, `ci.yml` (detekt, tests, build), `codeql.yml`, `gitleaks.yml`, `.gitleaks.toml` y `config/detekt/detekt.yml`. Android Lint queda apagado hasta usar un AGP cuyo lint lea metadatos de Kotlin 2.4. Las acciones están fijadas por tag mayor; Dependabot las actualiza (fijar por SHA queda pendiente).
+
+Archivos de la etapa 1 (referencia): `.github/dependabot.yml`, `.github/workflows/codeql.yml`, `.github/workflows/ci.yml` (detekt + lint + tests + gitleaks), `detekt.yml`, `.gitleaks.toml`.
 Además: activar *secret scanning* y *push protection* en la configuración del repo.
 
 ## Si se filtra una clave

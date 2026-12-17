@@ -18,6 +18,7 @@ object PracticeCsv {
     const val MAX_ROWS = 100_000
     const val MAX_FIELD_LENGTH = 5_000
     private val formulaStarts = setOf('=', '+', '-', '@', '\t', '\r')
+    private val quoteTriggers = setOf(',', '"', '\n', '\r')
 
     fun import(text: String): CsvImportResult {
         val rows = try {
@@ -63,11 +64,8 @@ object PracticeCsv {
 
     private fun parseRow(row: List<String>): RowResult {
         if (row.size != 4) return RowResult.Bad("expected 4 columns, found ${row.size}")
-        val date = try {
-            LocalDate.parse(row[0].trim())
-        } catch (e: IllegalArgumentException) {
-            return RowResult.Bad("invalid date")
-        }
+        val date = runCatching { LocalDate.parse(row[0].trim()) }.getOrNull()
+            ?: return RowResult.Bad("invalid date")
         val activity = restore(row[1]).trim()
         if (activity.isEmpty()) return RowResult.Bad("empty activity")
         val rawStatus = row[2].trim()
@@ -89,7 +87,7 @@ object PracticeCsv {
         if (value.length > 1 && value[0] == '\'' && value[1] in formulaStarts) value.substring(1) else value
 
     private fun quote(value: String): String =
-        if (value.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) {
+        if (value.any { it in quoteTriggers }) {
             "\"" + value.replace("\"", "\"\"") + "\""
         } else {
             value
