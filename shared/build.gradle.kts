@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.sqldelight)
 }
 
 kotlin {
@@ -13,12 +14,22 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.ui)
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
+        }
+        androidMain.dependencies {
+            implementation(libs.sqldelight.android)
+            implementation(libs.sqlcipher)
+            implementation(libs.androidx.sqlite)
+        }
+        jvmTest.dependencies {
+            implementation(libs.sqldelight.jvm)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -34,5 +45,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+sqldelight {
+    databases {
+        create("TempraDb") {
+            packageName.set("app.tempra.db")
+        }
     }
 }
