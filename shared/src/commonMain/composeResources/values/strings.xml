@@ -25,6 +25,18 @@
     <string name="month_next">Mes siguiente</string>
     <string name="day_empty">Sin práctica anotada.</string>
     <string name="summary_soon">Los resúmenes llegan pronto.</string>
+    <string name="settings_ai_title">IA (tu propia clave)</string>
+    <string name="settings_ai_hint">La clave queda cifrada en este dispositivo. Solo se envía texto a la IA.</string>
+    <string name="settings_key_label">Clave de la API</string>
+    <string name="settings_key_saved">Clave guardada: %1$s</string>
+    <string name="settings_key_none">No hay clave guardada.</string>
+    <string name="settings_key_invalid">Esa clave no parece válida.</string>
+    <string name="settings_key_save">Guardar clave</string>
+    <string name="settings_key_remove">Borrar clave</string>
+    <string name="settings_data_title">Tus datos</string>
+    <string name="settings_export">Exportar CSV</string>
+    <string name="settings_import">Importar CSV</string>
+    <string name="settings_import_result">Importadas: %1$d. Filas salteadas: %2$d.</string>
     <string name="settings_soon">Los ajustes llegan pronto.</string>
     <string name="error_activity_required">Poné el nombre de la actividad.</string>
 </resources>

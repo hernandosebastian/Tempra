@@ -25,6 +25,18 @@
     <string name="month_next">Next month</string>
     <string name="day_empty">No practice logged.</string>
     <string name="summary_soon">Summaries are coming soon.</string>
+    <string name="settings_ai_title">AI (your own key)</string>
+    <string name="settings_ai_hint">The key is encrypted on this device. Only text is sent to the AI.</string>
+    <string name="settings_key_label">API key</string>
+    <string name="settings_key_saved">Saved key: %1$s</string>
+    <string name="settings_key_none">No key saved.</string>
+    <string name="settings_key_invalid">That does not look like a valid key.</string>
+    <string name="settings_key_save">Save key</string>
+    <string name="settings_key_remove">Remove key</string>
+    <string name="settings_data_title">Your data</string>
+    <string name="settings_export">Export CSV</string>
+    <string name="settings_import">Import CSV</string>
+    <string name="settings_import_result">Imported: %1$d. Rows skipped: %2$d.</string>
     <string name="settings_soon">Settings are coming soon.</string>
     <string name="error_activity_required">Enter the activity name.</string>
 </resources>

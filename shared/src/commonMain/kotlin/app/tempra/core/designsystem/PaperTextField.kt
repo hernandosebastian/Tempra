@@ -22,6 +22,7 @@ fun PaperTextField(
     modifier: Modifier = Modifier,
     singleLine: Boolean = true,
     minHeight: androidx.compose.ui.unit.Dp = TempraSpacing.minTouchTarget,
+    visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
 ) {
     val colors = TempraTheme.colors
     val shape = RoundedCornerShape(TempraShapes.chipRadius)
@@ -31,6 +32,7 @@ fun PaperTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = singleLine,
+            visualTransformation = visualTransformation,
             textStyle = TempraTheme.type.body.copy(color = colors.ink),
             cursorBrush = SolidColor(colors.ink),
             modifier = Modifier
