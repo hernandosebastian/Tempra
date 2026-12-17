@@ -34,5 +34,6 @@ kotlin {
 dependencies {
     implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.sqldelight.android)
 }

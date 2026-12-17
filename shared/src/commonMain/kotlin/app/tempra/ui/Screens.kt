@@ -54,7 +54,6 @@ import app.tempra.resources.nav_settings
 import app.tempra.resources.nav_summary
 import app.tempra.resources.nav_today
 import app.tempra.resources.save
-import app.tempra.resources.settings_soon
 import app.tempra.resources.status_full
 import app.tempra.resources.status_full_short
 import app.tempra.resources.status_good
@@ -102,7 +101,7 @@ private fun statusText(status: Status?): String = stringResource(
 
 /** Root of the app. Phone: bottom bar. Tablet (>= 600dp): side rail and two panes. */
 @Composable
-fun TempraApp(presenter: PracticePresenter) {
+fun TempraApp(presenter: PracticePresenter, settings: SettingsPresenter, files: FileActions) {
     TempraTheme {
         val colors = TempraTheme.colors
         var section by rememberSaveable { mutableStateOf(Section.Today.name) }
@@ -112,11 +111,11 @@ fun TempraApp(presenter: PracticePresenter) {
             if (wide) {
                 Row(Modifier.fillMaxSize()) {
                     NavRail(current) { section = it.name }
-                    Content(current, presenter, wide = true, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, files, wide = true, modifier = Modifier.weight(1f))
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Content(current, presenter, wide = false, modifier = Modifier.weight(1f))
+                    Content(current, presenter, settings, files, wide = false, modifier = Modifier.weight(1f))
                     BottomBar(current) { section = it.name }
                 }
             }
@@ -125,13 +124,20 @@ fun TempraApp(presenter: PracticePresenter) {
 }
 
 @Composable
-private fun Content(section: Section, presenter: PracticePresenter, wide: Boolean, modifier: Modifier) {
+private fun Content(
+    section: Section,
+    presenter: PracticePresenter,
+    settings: SettingsPresenter,
+    files: FileActions,
+    wide: Boolean,
+    modifier: Modifier,
+) {
     Box(modifier.padding(if (wide) TempraSpacing.lg else TempraSpacing.md)) {
         when (section) {
             Section.Today -> TodayScreen(presenter)
             Section.Calendar -> CalendarScreen(presenter, wide)
             Section.Summary -> Placeholder(stringResource(Res.string.summary_soon))
-            Section.Settings -> Placeholder(stringResource(Res.string.settings_soon))
+            Section.Settings -> SettingsScreen(settings, files)
         }
     }
 }
