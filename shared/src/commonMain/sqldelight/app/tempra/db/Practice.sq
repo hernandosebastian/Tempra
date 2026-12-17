@@ -1,0 +1,42 @@
+CREATE TABLE practiceEntry (
+    date TEXT NOT NULL,
+    activity TEXT NOT NULL,
+    status TEXT,
+    detail TEXT NOT NULL,
+    PRIMARY KEY (date, activity)
+);
+
+CREATE INDEX practiceEntry_date ON practiceEntry(date);
+
+CREATE TABLE activity (
+    name TEXT NOT NULL PRIMARY KEY,
+    position INTEGER NOT NULL,
+    archived INTEGER NOT NULL DEFAULT 0
+);
+
+upsertEntry:
+INSERT OR REPLACE INTO practiceEntry(date, activity, status, detail) VALUES (?, ?, ?, ?);
+
+entriesBetween:
+SELECT * FROM practiceEntry WHERE date >= ? AND date <= ? ORDER BY date, activity;
+
+entriesOn:
+SELECT * FROM practiceEntry WHERE date = ? ORDER BY activity;
+
+allEntries:
+SELECT * FROM practiceEntry ORDER BY date, activity;
+
+deleteEntry:
+DELETE FROM practiceEntry WHERE date = ? AND activity = ?;
+
+upsertActivity:
+INSERT OR IGNORE INTO activity(name, position, archived) VALUES (?, ?, 0);
+
+activeActivities:
+SELECT name FROM activity WHERE archived = 0 ORDER BY position, name;
+
+archiveActivity:
+UPDATE activity SET archived = 1 WHERE name = ?;
+
+maxPosition:
+SELECT COALESCE(MAX(position), -1) FROM activity;
