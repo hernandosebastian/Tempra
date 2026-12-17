@@ -1,7 +1,7 @@
 [versions]
 agp = "8.13.2"
 kotlin = "2.4.21"
-compose = "1.13.0"
+compose = "1.9.3"
 sqldelight = "2.4.1"
 koin = "4.2.2"
 datetime = "0.8.0"
