@@ -12,4 +12,7 @@ tags = ["key", "anthropic"]
 [allowlist]
 description = "Fake keys used only in tests"
 regexTarget = "match"
-regexes = ['''sk-test-[0-9]+''']
+regexes = [
+    '''sk-test-[0-9]+''',
+    '''sk-ant-[A-Za-z0-9\-]*SECRETSECRET[A-Za-z0-9\-]*''',
+]
