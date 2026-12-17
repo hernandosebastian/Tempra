@@ -102,3 +102,20 @@ Además: activar *secret scanning* y *push protection* en la configuración del 
 1. Revocarla en la consola de Anthropic.
 2. Crear una nueva y cargarla en Ajustes.
 3. Si llegó a un commit: igual está comprometida; revocar primero, limpiar el historial después.
+
+## Estado de la implementación (MVP)
+
+Hecho y con tests o revisado en el código:
+- Base cifrada con SQLCipher; passphrase aleatoria envuelta con una llave AES-GCM del Keystore, en carpeta sin backup.
+- Clave de IA cifrada con el Keystore, nunca completa en la UI, nunca en logs (no hay logs en el código) ni en errores.
+- Solo HTTPS (el cliente rechaza otras URLs; el manifiesto prohíbe tráfico en claro). Solo se envía texto.
+- Permisos: solo `INTERNET`. Import/export por el selector del sistema, con tope de 10 MB y validación por fila.
+- `allowBackup=false`, R8 en release, `debuggable` false en release.
+- Salida de la IA validada con esquema y siempre revisada antes de guardar. El texto del usuario va delimitado como dato.
+- Exportación CSV neutraliza fórmulas.
+
+Pendiente:
+- `FLAG_SECURE` en la pantalla de la clave; biometría opcional para abrirla.
+- Probar el flujo de Keystore y SQLCipher en dispositivos reales.
+- Fijar las GitHub Actions por SHA y activar secret scanning con push protection en el repo.
+- Android Lint (requiere AGP más nuevo).

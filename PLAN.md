@@ -6,8 +6,8 @@ App para registrar la práctica de cualquier instrumento (hoy piano). Android pr
 
 | Etapa | Qué es | Estado |
 |---|---|---|
-| **0. Docs** | PLAN, DESIGN, SECURITY, CLAUDE, skill | esta rama |
-| **1. MVP personal** | Solo para el celu (Pixel 3) y la tablet (Samsung A9) de Sebastián. Sin Google Play, sin cuenta, sin servidor. La IA se llama directo desde la app con la clave del usuario | siguiente |
+| **0. Docs** | PLAN, DESIGN, SECURITY, CLAUDE, skill | hecho |
+| **1. MVP personal** | Solo para el celu (Pixel 3) y la tablet (Samsung A9) de Sebastián. Sin Google Play, sin cuenta, sin servidor. La IA se llama directo desde la app con la clave del usuario | casi hecho: falta probar en dispositivos y el micrófono dentro de la app |
 | **2. Pulido personal** | Resúmenes, importar/exportar CSV, modo oscuro, tablet afinada | después |
 | **3. Publicación** | Google Play (prueba interna, cerrada, producción), cuentas con Google | mucho después |
 | **4. Premium** | Servidor propio con la IA, pagos, tope de uso | mucho después |
@@ -110,6 +110,8 @@ Ejemplos del CSV (se usan como ejemplos de pocos disparos en el prompt y como te
 Nota: una entrada del 1/12 del CSV tiene estado vacío aunque el detalle dice que aprendió compases (Bach). Ese tipo de caso la app debe mostrarlo en la revisión para que lo confirmes, no resolverlo en silencio.
 
 ## 6. Etapas del MVP (etapa 1)
+
+Estado: los pasos 1 a 7 están implementados en PRs apilados (compilan y tienen tests en JVM). Todavía no se corrió la app en un dispositivo. Un solo módulo `shared` con paquetes por área; se parte en los módulos de la sección 3 más adelante.
 
 1. Proyecto KMP + tema con tokens de `DESIGN.md` + CI con seguridad (`SECURITY.md`).
 2. Base de datos, modelos y pantalla Hoy (alta manual de práctica con un toque).
